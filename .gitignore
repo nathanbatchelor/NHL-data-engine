@@ -1,0 +1,41 @@
+# --- Python & Tooling Caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- Virtual Environments & Secrets ---
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+config.yaml
+!config.example.yaml
+
+# --- Data, Caches, & SQLite Storage ---
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+data/*.sqlite3
+data/*.csv
+data/*.json
+data/tmp/
+!data/.gitkeep
+
+# --- Logs / Debug ---
+*.log
+*.out
+*.err
+logs/
+
+# --- OS Junk ---
+.DS_Store
+**/.DS_Store
+Thumbs.db

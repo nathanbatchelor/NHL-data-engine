@@ -1,0 +1,37 @@
+# ==============================================================================
+# NHL Data Engine - Configuration
+# Copy this file to config.yaml: cp config.example.yaml config.yaml
+# ==============================================================================
+
+# Season & Extraction Settings
+league:
+  season_id: "20262027"          # Active 8-character NHL season ID (e.g. 20262027)
+  timezone: "US/Eastern"          # Timezone for game dates and week calculations
+  historical_seasons_to_seed: 1   # Default prior seasons to ingest when seeding (1 to 5)
+  max_historical_seasons: 5       # Upper limit of historical seasons allowed
+
+# Storage Settings
+storage:
+  database_file: "data/nhl_stats.db"
+
+# API & Networking Settings
+network:
+  api_timeout: 10                 # Timeout in seconds for NHL API HTTP requests
+  concurrency_limit: 50           # Max concurrent asynchronous network requests
+
+# Points Scoring Multipliers (Used for calculating weighted point totals)
+scoring:
+  skater:
+    goals: 2.0
+    assists: 1.0
+    pp_points: 0.5
+    sh_points: 0.5
+    shots: 0.1
+    blocked_shots: 0.5
+    hits: 0.1
+  goalie:
+    wins: 4.0
+    goals_against: -2.0
+    saves: 0.2
+    shutouts: 3.0
+    ot_losses: 1.0

@@ -1,0 +1,35 @@
+[project]
+name = "nhl-data-engine"
+version = "0.1.0"
+description = "High-performance async NHL data pipeline, SQLite database, and automated ETL tools"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "pandas>=2.2.3",
+    "python-dotenv>=1.0.1",
+    "pytz>=2025.1",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.4",
+    "sqlmodel>=0.0.22",
+    "tenacity>=9.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.3",
+    "ruff>=0.9.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = "."
+asyncio_mode = "auto"
